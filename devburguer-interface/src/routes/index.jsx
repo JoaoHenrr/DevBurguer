@@ -6,9 +6,11 @@ import { UserLayout } from "../layouts/UserLayout";
 export function Router() {
     return (
         <Routes>
-            <Route path="/" element={<Navigate to={"/login"} replace/>}></Route>
+            {/* Redireciona a raiz para /login */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
 
-            <Route path="/" element={<UserLayout />}>
+            {/* Rotas com UserLayout */}
+            <Route element={<UserLayout />}>
                 <Route path="/home" element={<Home />} />
                 <Route path="/cardapio" element={<Menu />} />
                 <Route path="/carrinho" element={<Cart />} />
@@ -16,15 +18,17 @@ export function Router() {
                 <Route path="/complete" element={<CompletePayment />} />
             </Route>
 
+            {/* Rotas com AdminLayout */}
             <Route path="/admin" element={<AdminLayout />}>
-                <Route path="/admin/pedidos" element={<Orders />} />
-                <Route path="/admin/novo-produto" element={<NewProduct />} />
-                <Route path="/admin/editar-produto" element={<EditProduct />} />
-                <Route path="/admin/produtos" element={<Products />} />
+                <Route path="pedidos" element={<Orders />} />
+                <Route path="novo-produto" element={<NewProduct />} />
+                <Route path="editar-produto" element={<EditProduct />} />
+                <Route path="produtos" element={<Products />} />
             </Route>
 
+            {/* Rotas públicas */}
             <Route path="/login" element={<Login />} />
             <Route path="/cadastro" element={<Register />} />
         </Routes>
-    )
+    );
 }
