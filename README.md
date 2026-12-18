@@ -14,6 +14,33 @@ Aplicação completa de delivery de hambúrguer, com cardápio online, carrinho,
 > ⏳ O Render pode levar cerca de 30 a 60 segundos para "acordar" a API no primeiro acesso, por estar no plano gratuito.
 
 
+
+## 📸 Imagens
+ 
+<!-- Layout sugerido: 1 imagem grande + 2 menores lado a lado -->
+ 
+<p align="center">
+  <img src="./imagens/home.png" alt="Tela inicial" width="100%">
+</p>
+ 
+<p align="center">
+  <img src="./imagens/cardapio.png" alt="Cardápio" width="49%">
+  <img src="./imagens/carrinho.png" alt="Carrinho" width="49%">
+</p>
+ 
+<p align="center">
+  <img src="./imagens/admin-pedidos.png" alt="Painel de pedidos" width="49%">
+  <img src="./imagens/admin-produtos.png" alt="Painel de produtos" width="49%">
+</p>
+
+
+Tela inicial
+
+Cardápio Carrinho
+
+Painel de pedidos Painel de produtos
+
+
 ## ✨ Funcionalidades
  
 **Para clientes**
