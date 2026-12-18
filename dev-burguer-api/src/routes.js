@@ -18,6 +18,8 @@ routes.post('/users', UserController.store);
 routes.post('/sessions', SessionController.store);
 
 routes.use(authMiddleware);
+routes.get('/sessions', SessionController.show);
+
 routes.post(
   '/products',
   adminMiddleware,

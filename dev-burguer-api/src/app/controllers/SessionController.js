@@ -1,8 +1,8 @@
 // biome-ignore assist/source/organizeImports: <>
 import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 import * as Yup from 'yup';
 import User from '../models/User.js';
-import jwt from 'jsonwebtoken';
 import authConfig from './../../config/auth.js';
 
 class SessionController {
@@ -28,7 +28,7 @@ class SessionController {
         const existingUser = await User.findOne({
             where: { email },
         });
-
+        
         if (!existingUser) {
             return response.status(400).json({
                 error: 'Email ou senha incorretos',
@@ -60,6 +60,25 @@ class SessionController {
             token,
         });
     }
+
+
+    async show(request, response) {
+        const user = await User.findByPk(request.userId);
+
+        if (!user) {
+            return response.status(401).json({
+                error: 'Usuário não encontrado',
+            });
+        }
+
+        return response.status(200).json({
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            admin: user.admin,
+        });
+    }
+
 }
 
 export default new SessionController();

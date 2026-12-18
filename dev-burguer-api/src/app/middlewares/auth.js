@@ -1,33 +1,36 @@
-import jwt from 'jsonwebtoken'
+import jwt from 'jsonwebtoken';
 import authConfig from '../../config/auth.js';
 
 const authMiddleware = (request, response, next) => {
-    console.log(request.headers);
+    const authToken = request.headers.authorization;
 
-    const authToken = request.headers.authorization
-
-    if(!authToken) {
-        return response.status(401).json({error: 'Token not provided '});
+    if (!authToken) {
+        return response.status(401).json({
+            error: 'Token not provided',
+        });
     }
-    
-    const token = authToken.split(' ')[1];
+
+    const [scheme, token] = authToken.split(' ');
+
+    if (scheme !== 'Bearer' || !token) {
+        return response.status(401).json({
+            error: 'Invalid authorization format',
+        });
+    }
 
     try {
-        jwt.verify(token, authConfig.secret, (error, decoded) => {
-            
-            if (error){
-                throw Error()
-            }
-            
-            request.userId = decoded.id;
-            request.userName = decoded.name;
-            request.userIsAdmin = decoded.admin;
+        const decoded = jwt.verify(token, authConfig.secret);
+
+        request.userId = decoded.id;
+        request.userName = decoded.name;
+        request.userIsAdmin = decoded.admin;
+
+        return next();
+    } catch (error) {
+        return response.status(401).json({
+            error: 'Token is invalid or expired',
         });
-    } catch (_error) {
-        return response.status(401).json({ error: 'Token is invalid ' });    
     }
-    
-    return next();
 };
 
 export default authMiddleware;

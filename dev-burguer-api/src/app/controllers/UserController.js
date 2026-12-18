@@ -1,11 +1,3 @@
-/*
-    store -> cria dado
-    index -> lista todos os dados
-    show -> listar um dado
-    update -> atualiza dados
-    delete -> remover dados
-*/
-
 import bcrypt from 'bcrypt';
 import { v4 } from "uuid";
 import * as Yup from 'yup';
