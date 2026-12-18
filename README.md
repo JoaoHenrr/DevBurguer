@@ -1,6 +1,6 @@
 # 🍔 DevBurguer
  
-Aplicação completa de delivery de hambúrguer, com cardápio online, carrinho, pagamento com cartão e um painel administrativo para gerenciar produtos e pedidos. O projeto é dividido em duas partes: uma **interface web** (front-end) e uma **API** (back-end), ambas publicadas no [Render](https://render.com).
+Aplicação de delivery de hambúrguer com cardápio online, carrinho, pagamento com cartão e painel administrativo. Front-end e API publicados no Render.
  
 > 🚧 Projeto desenvolvido com fins de estudo e portfólio.
 
@@ -14,32 +14,21 @@ Aplicação completa de delivery de hambúrguer, com cardápio online, carrinho,
 > ⏳ O Render pode levar cerca de 30 a 60 segundos para "acordar" a API no primeiro acesso, por estar no plano gratuito.
 
 
-
 ## 📸 Imagens
  
 <!-- Layout sugerido: 1 imagem grande + 2 menores lado a lado -->
  
 <p align="center">
-  <img src="./imagens/home.png" alt="Tela inicial" width="100%">
+  <img src="./devburguer-interface/src/img/telaLoginDevBurguer.png" alt="Tela inicial" width="480">
+  <img src="./devburguer-interface/src/img/telaHome.png" alt="Tela home" width="480">
 </p>
  
 <p align="center">
-  <img src="./imagens/cardapio.png" alt="Cardápio" width="49%">
-  <img src="./imagens/carrinho.png" alt="Carrinho" width="49%">
+  <img src="./devburguer-interface/src/img/telaCardapio.png" alt="Tela inicial" width="480">
+  <img src="./devburguer-interface/src/img/telaAdmin.png" alt="Tela home" width="480">
 </p>
  
-<p align="center">
-  <img src="./imagens/admin-pedidos.png" alt="Painel de pedidos" width="49%">
-  <img src="./imagens/admin-produtos.png" alt="Painel de produtos" width="49%">
-</p>
-
-
-Tela inicial
-
-Cardápio Carrinho
-
-Painel de pedidos Painel de produtos
-
+Tela inicial /  Home  /  Cardápio  /  Painel de Admin
 
 ## ✨ Funcionalidades
  
