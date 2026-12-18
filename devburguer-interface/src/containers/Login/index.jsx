@@ -52,7 +52,7 @@ export function Login() {
                             if (userData?.admin) {
                                 navigate('/admin/pedidos');
                             } else {
-                                navigate('/');
+                                navigate('/home');
                             }
 
                         }, 2000);
