@@ -1,4 +1,4 @@
-import { act, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../../services/api";
 import { formatPrice } from "../../utils/formatPrice";
 import { Container, Banner, CategoryMenu, ProductsContainer, CategoryButton, BackButton } from "./styles"
@@ -67,7 +67,7 @@ export function Menu() {
     return (
         <Container>
             <Banner>
-                <BackButton onClick={() => navigate('/')}>
+                <BackButton onClick={() => navigate('/home')}>
                     ← Voltar
                 </BackButton>
                 <h1>O MELHOR
