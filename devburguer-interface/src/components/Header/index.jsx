@@ -19,7 +19,7 @@ export function Header() {
             <Content>
                 <Navigation>
                     <div>
-                        <HeaderLink to="/" $isActive={pathname === '/'}>Home</HeaderLink>
+                        <HeaderLink to="/home" $isActive={pathname === '/home'}>Home</HeaderLink>
                         <hr />
                         <HeaderLink to="/cardapio" $isActive={pathname === '/cardapio'}>Cardápio</HeaderLink>
                     </div>
