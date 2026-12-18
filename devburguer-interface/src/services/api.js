@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from 'axios';
 
 export const api = axios.create({
     baseURL: 'https://devburguer-ydcs.onrender.com',
@@ -7,9 +7,17 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
     const userData = localStorage.getItem('devburguer:userData');
 
-    const token = userData && JSON.parse(userData).token;
+    if (userData) {
+        try {
+            const { token } = JSON.parse(userData);
 
-    config.headers.authorization = `Bearer ${token}`;
+            if (token) {
+                config.headers.Authorization = `Bearer ${token}`;
+            }
+        } catch (error) {
+            localStorage.removeItem('devburguer:userData');
+        }
+    }
 
     return config;
 });
